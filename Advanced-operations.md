@@ -1,12 +1,12 @@
-1. [Add some logic](#add-some-logic)
-1. [Context properties](#context-properties)
-1. [Add static resource to the component](#add-static-resource-to-the-component)
-  1. [Prepare package file](#prepare-package-file)
-  1. [Add image in the view template](#add-image-in-the-view-template)
-  1. [Update server file](#update-server-file)
-1. [Node.js dependencies on the server.js](#nodejs-dependencies-on-the-serverjs)
-  1. [Local development](#local-development)
-  1. [Publishing](#publishing)
+- [Add some logic](#add-some-logic)
+- [Context properties](#context-properties)
+- [Add static resource to the component](#add-static-resource-to-the-component)
+  - [Prepare package file](#prepare-package-file)
+  - [Add image in the view template](#add-image-in-the-view-template)
+  - [Update server file](#update-server-file)
+- [Node.js dependencies on the server.js](#nodejs-dependencies-on-the-serverjs)
+  - [Local development](#local-development)
+  - [Publishing](#publishing)
 
 # Add some logic
 
