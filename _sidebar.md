@@ -3,4 +3,13 @@
 ## Components
 - **[Getting started](Getting-started)**
 - **[Advanced operations](Advanced-operations)**
+- **[Command Line Tool](Cli)**
 - **[Client-side operations](Browser-client)**
+
+## Consumers
+- **[Client-side rendering](Client-side-rendering)**
+- **[Server-side rendering](Server-side-rendering)**
+- **[Batch endpoint](Registry-post-route)**
+
+## Registry
+- **[Registry configuration](Registry)**
