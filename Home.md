@@ -1,17 +1,17 @@
-1. [Introduction](#introduction)
-2. [Components](#components)
-  * [Creation](#creation)
-  * [Editing, debugging, testing](#editing-debugging-testing)
-  * [Publishing to a registry](#publishing-to-a-registry)
-3. [Consuming components](#consuming-components)
-  * [Client-side rendering](#client-side-rendering)
-  * [Server-side rendering](#server-side-rendering)
-4. [Install the cli](#install-the-cli)
-5. [Setup a library](#setup-a-library)
-6. [Setup a registry](#setup-a-registry)
+- [Introduction](#introduction)
+- [Components](#components)
+  - [Creation](#creation)
+  - [Editing, debugging, testing](#editing-debugging-testing)
+  - [Publishing to a registry](#publishing-to-a-registry)
+- [Consuming components](#consuming-components)
+  - [Client-side rendering](#client-side-rendering)
+  - [Server-side rendering](#server-side-rendering)
+- [Install the cli](#install-the-cli)
+- [Setup a library](#setup-a-library)
+- [Setup a registry](#setup-a-registry)
 
 
-# Introduction
+## Introduction
 OpenComponents involves two parts:
 
 * The [`components`](#components) are small units of isomorphic code mainly consisting of html, javascript, css. They can optionally contain some logic, allowing a server-side node.js application to compose a model that is used to render the view. After rendering they are pieces of pure html to be injected in any html page.
@@ -23,7 +23,7 @@ The framework consists mainly of three parts.
 * The [`library`](#setup-a-library) is where the components are stored after the publishing. When components depend on static resources (such as images, css files, etc.) these are stored, during packaging and publishing, in a publicly-exposed part of the library that serves as cdn.
 * The [`registry`](#setup-a-registry) is a rest api that is used to consume, retrieve, and publish components. Since they are immutable, the registry is the entity that handles the traffic between the library and the consumers.
 
-# Components
+## Components
 A component is a directory composed by
 
 |File|Description|
