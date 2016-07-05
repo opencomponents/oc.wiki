@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-- [Components](#components)
+- [Components management](#components)
   - [Creation](#creation)
   - [Editing, debugging, testing](#editing-debugging-testing)
   - [Publishing to a registry](#publishing-to-a-registry)
@@ -23,7 +23,7 @@ The framework consists mainly of three parts.
 * The [`library`](#setup-a-library) is where the components are stored after the publishing. When components depend on static resources (such as images, css files, etc.) these are stored, during packaging and publishing, in a publicly-exposed part of the library that serves as cdn.
 * The [`registry`](#setup-a-registry) is a rest api that is used to consume, retrieve, and publish components. Since they are immutable, the registry is the entity that handles the traffic between the library and the consumers.
 
-## Components
+## Components management
 A component is a directory composed by
 
 |File|Description|
