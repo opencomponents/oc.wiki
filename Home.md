@@ -1,5 +1,5 @@
 - [Introduction](#introduction)
-- [Components management](#components)
+- [Components management](#components-management)
   - [Creation](#creation)
   - [Editing, debugging, testing](#editing-debugging-testing)
   - [Publishing to a registry](#publishing-to-a-registry)
