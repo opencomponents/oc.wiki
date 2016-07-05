@@ -1,13 +1,10 @@
-Getting started
-===============
-
-1. [Component creation](#component-creation)
-  * [Component structure](#component-structure)
-  * [Structure of the package](#structure-of-the-package)
-  * [Template](#template)
-  * [Basic server](#basic-server)
-1. [Editing, debugging, testing](#editing-debugging-testing)
-1. [Publishing to a registry](#publishing-to-a-registry)
+- [Component creation](#component-creation)
+  - [Component structure](#component-structure)
+  - [Structure of the package](#structure-of-the-package)
+  - [Template](#template)
+  - [Basic server](#basic-server)
+- [Editing, debugging, testing](#editing-debugging-testing)
+- [Publishing to a registry](#publishing-to-a-registry)
 
 # Component creation
 
