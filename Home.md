@@ -38,7 +38,7 @@ After publishing, components are immutable and semantic versioned.
 
 [Getting started with components](Getting-started)
 
-[Advanced operations](docs/advanced-operations.md)
+[Advanced operations](Advanced-operations)
 
 ## Creation
 To create a folder containing the component:
@@ -96,7 +96,7 @@ This is all you need:
 </html>
 ```
 
-For more information about client-side operations, look at [this page](docs/browser-client.md).
+For more information about client-side operations, look at [this page](Browser-client).
 
 ## Server-side rendering
 
@@ -137,9 +137,9 @@ Nevertheless, for improving caching and response size, when using the `node.js` 
 
 In this case you get the compiled view + the data, and you can do the rendering, eventually, interpolating the view-model data and rendering the compiled view with it.
 
-When retrieving multiple components, a [batch POST endpoint](docs/registry-post-route.md) allows to make a single request to the API.
+When retrieving multiple components, a [batch POST endpoint](Registry-post-route) allows to make a single request to the API.
 
-* [Node.js library](client/README.md)
+* [Node.js library](https://github.com/opentable/oc/blob/master/client/README.md)
 * [Ruby library](https://github.com/opentable/ruby-oc)
 * [Rails plugin](https://github.com/opentable/opencomponents-rails)
 * [Sinatra plugin](https://github.com/opentable/sinatra-opencomponents)
@@ -199,4 +199,4 @@ registry.start(function(err, app){
 });
 ```
 
-For the registry configuration's documentation, [look at this page](docs/registry.md).
+For the registry configuration's documentation, [look at this page](Registry).
