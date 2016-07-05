@@ -1,6 +1,3 @@
-Welcome to the oc wiki!
-
-# Index
 1. [Introduction](#introduction)
 2. [Components](#components)
   * [Creation](#creation)
