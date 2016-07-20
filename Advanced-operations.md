@@ -79,7 +79,8 @@ Context aggregates request data, and the registry's context. It consists of the 
   "params": {
     "name": "Johnny"
   },
-  "staticPath": "http://localhost:3030/hello-world/1.0.0/static/",
+  "renderComponent": [Function],
+  "renderComponents": [Function],
   "requestHeaders": {
       "host": "localhost:3000",
       "connection": "keep-alive",
@@ -89,7 +90,8 @@ Context aggregates request data, and the registry's context. It consists of the 
       "referer": "http://localhost:3000/oc-client/0.28.5/~preview/",
       "accept-encoding": "gzip, deflate, sdch",
       "accept-language": "en-US,en;q=0.8",
-  }
+  },
+  "staticPath": "http://localhost:3030/hello-world/1.0.0/static/"
 }
 ```
 
@@ -100,8 +102,38 @@ Context aggregates request data, and the registry's context. It consists of the 
 |`env`|`object`|represents the registry environment variables. The registry's admin [can share here arbitrary data](Registry#registry-configuration)|
 |`params`|`object`|represents parameters extracted from the query string|
 |`plugins`|`array of functions`|[custom functionalities that extend the registry](Registry#plugins). Note: if a component needs a plugin, [it needs to be declared in the component's package.json](Getting-started#structure-of-the-package)|
-|`staticPath`|`string`|represents the path to static resources i.e. images, styles, javascript files. This is required to [reference static resources to the view](#add-static-resource-to-the-component)|
+|`renderComponent`|`function`|Needed to do server-side nested renderings. [renderComponent API](#rendercomponent-api)|
+|`renderComponents`|`function`|Needed to do server-side nested renderings. [renderComponents API](#rendercomponents-api)|
 |`requestHeaders`|`object`|represents the original request headers. When component is rendered client side this will be what is sent from the browser, when rendered server side, using oc-client, this will contain whatever the client has been configured to forward|
+|`staticPath`|`string`|represents the path to static resources i.e. images, styles, javascript files. This is required to [reference static resources to the view](#add-static-resource-to-the-component)|
+
+## renderComponent API
+
+Signature: `context.renderComponent(componentName [, options], callback)`
+
+|Parameter|Type|Mandatory|Description|
+|---------|----|---------|-----------|
+|`componentName`|`string`|`yes`|The component's name to be rendered. Needs to be hosted on the same registry|
+|`options`|`object`|`no`|The options|
+|`options.version`|`string`|`no`|Default '' (latest) - the version of the component to render|
+|`options.parameters`|`object`|`no`|Component's parameters|
+|`options.headers`|`object`|`no`|Headers to be injected to the nested component|
+|`callback`|`function`|`yes`|The callback. Signature is callback(error, html)|
+
+## renderComponents API
+
+Signature: `context.renderComponents(components [, options], callback)`
+
+|Parameter|Type|Mandatory|Description|
+|---------|----|---------|-----------|
+|`components`|`array`|`yes`|The components to be rendered. Need to be hosted on the same registry|
+|`components[index].name`|`string`|`yes`|The component's name to be rendered|
+|`components[index].version`|`string`|`no`|Default '' (latest) - the version of the component to render|
+|`components[index].parameters`|`object`|`no`|The components' parameters|
+|`options`|`object`|`no`|The global options|
+|`options.parameters`|`object`|`no`|Components "global" parameters. If in need to render many components with the same parameters, they can be specified "globally" instead of in each component's "parameters" field|
+|`options.headers`|`object`|`no`|Headers to be forwarded to be injected to the nested components|
+|`callback`|`function`|`yes`|The callback. Signature is callback(error, response). Response will be an array with a mix of strings of html (in case of success) and/or `Error` containing the details (in case of failure)|
 
 # Add static resource to the component
 
