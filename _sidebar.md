@@ -15,3 +15,7 @@
 
 ## Registry
 - **[Registry configuration](Registry)**
+
+## Miscellaneous
+- **[Architecture overview](Architecture-overview)**
+- **[F.A.Q.](F.A.Q)**
