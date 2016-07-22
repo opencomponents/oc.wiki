@@ -1,7 +1,7 @@
 ### What's the difference between rendered and un-rendered components?
 
 Un-rendered components delegate the rendering to the clients. This is useful for performance and cacheability.
-[More details about rendered components]Architecture-overview#consuming-rendered-components) and about [un-rendered components](Architecture-overview#consuming-un-rendered-components)
+[More details about rendered components](Architecture-overview#consuming-rendered-components) and about [un-rendered components](Architecture-overview#consuming-un-rendered-components)
 
 ### What happens when a publish is made?
 
