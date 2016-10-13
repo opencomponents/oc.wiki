@@ -78,6 +78,14 @@ This is for subscribing to specific events. The callback will be a tuple of `(ev
 |`oc:ready`|oc global getter|
 |`oc:rendered`|An object containing the rendered component data. Example: `{ name: 'component', version: '1.2.3', id: '827346283476', html: '<div>hi</div>'}`|
 
+### oc.events.fire(eventName [, data]);
+
+This is for firing an event and optionally attach an object to it.
+
+### oc.events.reset();
+
+This is for removing all the subscriptions to all events.
+
 ### oc.renderNestedComponent ($el, callback);
 
 Given a jQuery selected $el <oc-component> element, renders it and then executes the callback function.
