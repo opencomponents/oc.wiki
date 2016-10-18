@@ -37,6 +37,7 @@ Available settings:
 |Parameter|type|default|description|
 |---------|----|-------|-----------|
 |`debug`|`boolean`|false|When `true`, prints stuff in the console|
+|`loadingMessage`|`string`|Default empty, is the message shown inside the component's container during loading|
 |`retryInterval`|`number` (milliseconds)|5000|Retry interval for when component rendering fails|
 |`retryLimit`|`number`|30|Max number of retries when component rendering fails|
 |`retrySendNumber`|`boolean`|true|Appends an `__ocRetry=(number)` to a request to mark the retry number. This is a quite powerful feature that you can handle in the server-side logic in order to make your component even behave differently in case something is going wrong|
