@@ -4,7 +4,7 @@ When using the oc library, oc exposes a set of functionalities on the `window.oc
 
 The `oc-client` client-side library is available as a component inside a registry. To include it in your page, the registry exposes a shortcut so that you consume a version that matches the registry you are using.
 ```js
-<script src="//your-registry.company.com/oc-client/script.js"></script>
+<script src="//your-registry.company.com/oc-client/client.js"></script>
 ```
 
 We recommend to include the script at the bottom of your `<body>` html's tag. As default, as soon as it is loaded, it will do a call to `oc.renderUnloadedComponents();` to render all the components found in the DOM. This means that if you include the script before your components, you will need to manually call `oc.renderUnloadedComponents();` to render the components after the library is ready.
@@ -29,7 +29,7 @@ To customise the library settings, you need to expose them before the client. Ex
 
 ```html
 <script>var oc = { conf: { retryInterval: 2000 }};</script>
-<script src="//registry.components.com/oc-client/script.js"></script>
+<script src="//registry.components.com/oc-client/client.js"></script>
 ```
 
 Available settings:
