@@ -91,6 +91,7 @@ Context aggregates request data, and the registry's context. It consists of the 
       "accept-encoding": "gzip, deflate, sdch",
       "accept-language": "en-US,en;q=0.8",
   },
+  "setHeader": [Function],
   "staticPath": "http://localhost:3030/hello-world/1.0.0/static/"
 }
 ```
@@ -105,6 +106,7 @@ Context aggregates request data, and the registry's context. It consists of the 
 |`renderComponent`|`function`|Needed to do server-side nested renderings. [renderComponent API](#rendercomponent-api)|
 |`renderComponents`|`function`|Needed to do server-side nested renderings. [renderComponents API](#rendercomponents-api)|
 |`requestHeaders`|`object`|represents the original request headers. When component is rendered client side this will be what is sent from the browser, when rendered server side, using oc-client, this will contain whatever the client has been configured to forward|
+|`setHeader`|`function`|Needed to set custom headers. Signature is (name, value)|
 |`staticPath`|`string`|represents the path to static resources i.e. images, styles, javascript files. This is required to [reference static resources to the view](#add-static-resource-to-the-component)|
 
 ## renderComponent API
