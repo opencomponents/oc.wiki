@@ -104,10 +104,10 @@ registry.register({
 |`s3`|`object`|`yes`|sets the Amazon S3 credentials|
 |`s3.bucket`|`string`|`yes`|sets S3 bucket|
 |`s3.componentsDir`|`string`|`yes`|the path where the data will be saved inside the bucket|
-|`s3.key`|`string`|`yes`|sets S3 access key|
+|`s3.key`|`string`|`no`|sets S3 access key. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
 |`s3.path`|`string`|`yes`|sets the path that will be used for composing static resources' urls. Can be the s3 url, or, when using cloudfront, it can be `//cloudfront-id.cloudfront.net/`. Signature should not include the protocol|
 |`s3.region`|`string`|`yes`|sets S3 region|
-|`s3.secret`|`string`|`yes`|sets S3 secret|
+|`s3.secret`|`string`|`no`|sets S3 secret. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
 |`s3.timeout`|`number` (milliseconds)|`no`|default `10000`, optionally sets the timeout for s3 requests.|
 |`tempDir`|`string`|`no`|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
 |`verbosity`|`number`|`no`|default `0`, sets the `console.log` verbosity during the execution|
