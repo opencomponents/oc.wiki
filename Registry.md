@@ -84,6 +84,7 @@ registry.register({
 |Parameter|Type|Mandatory|Description|
 |---------|----|---------|-----------|
 |`baseUrl`|`string`|`yes`|sets the URL which will be used to compose the components' URLs. This needs to be the registry's public url|
+|`customHeadersToSkipOnWeakVersion`|`array`|`no`|the custom headers to skip when serving a component requested by a weak version (eg. 1.x.x rather than 1.2.3). This is useful, for instance, in case of components that have quite static logic, setting cache headers - so that it makes sense in order to implement reactive consumers' caches|
 |`dependencies`|`array`|`no`|the npm modules available for components logic|
 |`env`|`object`|`no`|sets the registry environment|
 |`env.name`|`string`|`no`|sets the environment name|
