@@ -41,7 +41,7 @@ Available settings:
 |`retryInterval`|`number` (milliseconds)|5000|Retry interval for when component rendering fails|
 |`retryLimit`|`number`|30|Max number of retries when component rendering fails|
 |`retrySendNumber`|`boolean`|true|Appends an `__ocRetry=(number)` to a request to mark the retry number. This is a quite powerful feature that you can handle in the server-side logic in order to make your component even behave differently in case something is going wrong|
-|`tag`|`string`|`oc-component`|The html tag you want to use for your components in the page. Note that IE8 is going to use a `div` in any case as custom tags are not well supported.|
+|`tag`|`string`|`oc-component`|The html tag you want to use for your components in the page|
 
 ### oc.build (options)
 
