@@ -6,7 +6,7 @@ OpenComponents' heart is a REST API. It is used for consuming and publishing com
 
 This is the easiest way to consume components. Useful for server-side requests performed by applications that are not able to execute Javascript (for instance, Java or C# apps). The result will be html.
 
-When doing browser-rendering with old browsers such as IE8, this modality will be useful too. The amount of information that travels over this HTTP request is very verbose and poorly cacheable.
+When doing browser-rendering with old browsers such as IE9, this modality will be useful too. The amount of information that travels over this HTTP request is very verbose and poorly cacheable.
 
 ### Consuming un-rendered components
 
