@@ -84,7 +84,6 @@ The basic package file `package.json` looks as follows:
 |`oc.files.template.type`|`string`|the template engine's type, by default `handlebars`|
 |`oc.files.static`|`array of strings`|An array of directories that contain static resources referenced from the component's markup|
 |`oc.minify`|`boolean`|Default `true`, will minify static css and js files during publishing|
-|`oc.ie8css`|`boolean`|Default `false`, if true, will minify ie8 compatible css files during publishing|
 |`oc.parameters`|`object`|Describes the component's api. Used to auto-generate documentation and get requests validation. Each `key` is the parameter name|
 |`oc.parameters[key].mandatory`|`boolean`|Default `false`, if `true`, any request that does not include a valid value will be rejected with a `400` code.|
 |`oc.parameters[key].type`|`string`|Type of parameter, used for a basic validation check Allowed types are `string`, `boolean`, `number`. When parameter is not valid, request will be rejected with a `400` code|
