@@ -99,7 +99,7 @@ registry.register({
 |<sub>publishValidation</sub>|function|no|Used to validate package.json when components is published. [Look at the example](#publish-validation-example)|
 |<sub>refreshInterval</sub>|number (seconds)|no|When the components' data cache will be refreshed. Given the data is immutable, this should be high and just for robustness.|
 |<sub>routes</sub>|array of objects|no|sets additional actions via URL mapping to specific action handlers|
-|<sub>routes[index].route</sub>|string|no|sets URL pattern. Routes should be outside of the components' namespace (which you can set by using the `prefix` parameter.|
+|<sub>routes[index].route</sub>|string|no|sets URL pattern. Routes should be outside of the components' namespace (which you can set by using the `prefix` parameter.)|
 |<sub>routes[index].method</sub>|string|no|sets verb|
 |<sub>routes[index].handler</sub>|function|no|sets function handler for routed action [Look at the example](#routes-example)|
 |<sub>s3</sub>|object|yes|sets the Amazon S3 credentials|
