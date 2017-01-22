@@ -83,35 +83,35 @@ registry.register({
 
 |Parameter|Type|Mandatory|Description|
 |---------|----|---------|-----------|
-|`baseUrl`|`string`|`yes`|sets the URL which will be used to compose the components' URLs. This needs to be the registry's public url|
-|`customHeadersToSkipOnWeakVersion`|`array`|`no`|the custom headers to skip when serving a component requested by a weak version (eg. 1.x.x rather than 1.2.3). This is useful, for instance, in case of components that have quite static logic, setting cache headers - so that it makes sense in order to implement reactive consumers' caches|
-|`dependencies`|`array`|`no`|the npm modules available for components logic|
-|`env`|`object`|`no`|sets the registry environment|
-|`env.name`|`string`|`no`|sets the environment name|
-|`executionTimeout`|`number` (seconds)|`no`|timeout for component's server execution time|
-|`pollingInterval`|`number` (seconds)|`no`|When the components' list cache will be refreshed. This is required for distributing the components on each registry instance. Given the polling mechanism is quite efficient, this number should be very low. Suggested is around 5-10 seconds.|
-|`port`|`number`|`no`|default `3000`, sets the port where to start the registry|
-|`prefix`|`string`|`no`|sets the href prefix, for example: `/v2/`|
-|`publishAuth`|`object`|`no`|sets the authentication parameters for publishing a component to the registry. When `undefined`, no authorisation is required.
-|`publishAuth.type`|`string`|`no`|The authorisation type. Only `basic` is supported at the moment.|
-|`publishAuth.username`|`string`|`no`|sets the user name|
-|`publishAuth.password`|`string`|`no`|sets the user password|
-|`publishValidation`|`function`|`no`|Used to validate package.json when components is published. [Look at the example](#publish-validation-example)|
-|`refreshInterval`|`number` (seconds)|`no`|When the components' data cache will be refreshed. Given the data is immutable, this should be high and just for robustness.|
-|`routes`|`array of objects`|`no`|sets additional actions via URL mapping to specific action handlers|
-|`routes[index].route`|`string`|`no`|sets URL pattern|
-|`routes[index].method`|`string`|`no`|sets verb|
-|`routes[index].handler`|`function`|`no`|sets function handler for routed action [Look at the example](#routes-example)|
-|`s3`|`object`|`yes`|sets the Amazon S3 credentials|
-|`s3.bucket`|`string`|`yes`|sets S3 bucket|
-|`s3.componentsDir`|`string`|`yes`|the path where the data will be saved inside the bucket|
-|`s3.key`|`string`|`no`|sets S3 access key. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
-|`s3.path`|`string`|`yes`|sets the path that will be used for composing static resources' urls. Can be the s3 url, or, when using cloudfront, it can be `//cloudfront-id.cloudfront.net/`. Signature should not include the protocol|
-|`s3.region`|`string`|`yes`|sets S3 region|
-|`s3.secret`|`string`|`no`|sets S3 secret. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
-|`s3.timeout`|`number` (milliseconds)|`no`|default `10000`, optionally sets the timeout for s3 requests.|
-|`tempDir`|`string`|`no`|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
-|`verbosity`|`number`|`no`|default `0`, sets the `console.log` verbosity during the execution|
+|<sub>baseUrl</sub>|string|yes|sets the URL which will be used to compose the components' URLs. This needs to be the registry's public url|
+|<sub>customHeadersToSkipOnWeakVersion</sub>|`array`|no|the custom headers to skip when serving a component requested by a weak version (eg. 1.x.x rather than 1.2.3). This is useful, for instance, in case of components that have quite static logic, setting cache headers - so that it makes sense in order to implement reactive consumers' caches|
+|<sub>dependencies</sub>|array|no|the npm modules available for components logic|
+|<sub>env</sub>|object|no|sets the registry environment|
+|<sub>env.name</sub>|string|no|sets the environment name|
+|<sub>executionTimeout</sub>|number (seconds)|no|timeout for component's server execution time|
+|<sub>pollingInterval</sub>|number (seconds)|no|When the components' list cache will be refreshed. This is required for distributing the components on each registry instance. Given the polling mechanism is quite efficient, this number should be very low. Suggested is around 5-10 seconds.|
+|<sub>port</sub>|number|no|default `3000`, sets the port where to start the registry|
+|<sub>prefix</sub>|string|no|sets the href prefix, for example: `/v2/`|
+|<sub>publishAuth</sub>|object|no|sets the authentication parameters for publishing a component to the registry. When `undefined`, no authorisation is required.
+|<sub>publishAuth.type</sub>|string|no|The authorisation type. Only `basic` is supported at the moment.|
+|<sub>publishAuth.username</sub>|string|no|sets the user name|
+|<sub>publishAuth.password</sub>|string|no|sets the user password|
+|<sub>publishValidation</sub>|function|no|Used to validate package.json when components is published. [Look at the example](#publish-validation-example)|
+|<sub>refreshInterval</sub>|number (seconds)|no|When the components' data cache will be refreshed. Given the data is immutable, this should be high and just for robustness.|
+|<sub>routes</sub>|array of objects|no|sets additional actions via URL mapping to specific action handlers|
+|<sub>routes[index].route</sub>|string|no|sets URL pattern. Routes should be outside of the components' namespace (which you can set by using the `prefix` parameter.|
+|<sub>routes[index].method</sub>|string|no|sets verb|
+|<sub>routes[index].handler</sub>|function|no|sets function handler for routed action [Look at the example](#routes-example)|
+|<sub>s3</sub>|object|yes|sets the Amazon S3 credentials|
+|<sub>s3.bucket</sub>|string|yes|sets S3 bucket|
+|<sub>s3.componentsDir</sub>|string|yes|the path where the data will be saved inside the bucket|
+|<sub>s3.key</sub>|string|no|sets S3 access key. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
+|<sub>s3.path</sub>|string|yes|sets the path that will be used for composing static resources' urls. Can be the s3 url, or, when using cloudfront, it can be `//cloudfront-id.cloudfront.net/`. Signature should not include the protocol|
+|<sub>s3.region</sub>|string|yes|sets S3 region|
+|<sub>s3.secret</sub>|string|no|sets S3 secret. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
+|<sub>s3.timeout</sub>|number (milliseconds)|no|default `10000`, optionally sets the timeout for s3 requests.|
+|<sub>tempDir</sub>|string|no|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
+|<sub>verbosity</sub>|number|no|default `0`, sets the `console.log` verbosity during the execution|
 
 ## Publish validation example
 ```js
@@ -148,11 +148,11 @@ options.routes = [{
 
 |Event name|Callback Data Type|Description|
 |----------|------------------|-----------|
-|`cache-poll`|`object`|Fired when the components list is refreshed. The callback data contains the last edit unix utc timestamp.|
-|`component-retrieved`|`object`|Fired when the component is retrieved. This includes the component's validation,  data gathering and execution, view retrieving, and (when requested) rendering. The callback data contains the duration, component details, and, in case, the error details.|
-|`error`|`object`|Fired when an internal operation errors.|
-|`request`|`object`|Fired every time the registry receives a request. The callback data contains some request and response details.|
-|`start`|`undefined`|Fired when the registry starts|
+|cache-poll|object|Fired when the components list is refreshed. The callback data contains the last edit unix utc timestamp.|
+|component-retrieved|object|Fired when the component is retrieved. This includes the component's validation,  data gathering and execution, view retrieving, and (when requested) rendering. The callback data contains the duration, component details, and, in case, the error details.|
+|error|object|Fired when an internal operation errors.|
+|request|object|Fired every time the registry receives a request. The callback data contains some request and response details.|
+|start|undefined|Fired when the registry starts|
 
 
 # Plugins
