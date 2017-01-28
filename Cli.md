@@ -53,7 +53,7 @@ Runs a local oc test registry in order to develop and test components
 
 Usage:
 ```sh
-oc dev <dirName> [port] [baseUrl] [--hotReloading=value]
+oc dev <dirName> [port] [baseUrl] [--hotReloading=value [--fallbackRegistryUrl=value]]
 ```
 
 
@@ -65,6 +65,7 @@ Parameters:
 |port|The port where to start a local oc instance. Default 3000||
 |baseUrl|The base url the component is hosted from. Default http://localhost:port/||
 |hotReloading|Default true, enables or not hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions|true,false|
+|fallbackRegistryUrl|Url to another registry which will be used by dev registry when component cannot be found in local registry. Example: --fallbackRegistryUrl=http://anotherhost:anotherport/||
 
 ##init
 Creates a new empty component in the current folder
