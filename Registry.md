@@ -89,6 +89,7 @@ registry.register({
 |<sub>env</sub>|object|no|sets the registry environment|
 |<sub>env.name</sub>|string|no|sets the environment name|
 |<sub>executionTimeout</sub>|number (seconds)|no|timeout for component's server execution time|
+|<sub>fallbackRegistryUrl</sub>|string (url)|no|Url to another registry which will be used by current registry when component cannot be found in current registry|
 |<sub>pollingInterval</sub>|number (seconds)|no|When the components' list cache will be refreshed. This is required for distributing the components on each registry instance. Given the polling mechanism is quite efficient, this number should be very low. Suggested is around 5-10 seconds.|
 |<sub>port</sub>|number|no|default `3000`, sets the port where to start the registry|
 |<sub>prefix</sub>|string|no|sets the href prefix, for example: `/v2/`|
