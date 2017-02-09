@@ -19,8 +19,6 @@ Yes! Either you use Cloudfront or any other vendor's on top of the S3, you will 
 
 There is no support for other vendors at the moment. But if you feel like you would get some value on integrating other vendors or investigating other approaches, let us know, we would be happy to discuss that, especially if you would be able to contribute with some Pull Requests. Just open an issue first and join the conversation!
 
-If you are limited by your business from using third-party SaaS solutions, consider looking into [minio](https://minio.io), an open-source self-hosted S3-compliant storage API.
-
 ### I already use S3 to save my assets via a consolidated build pipeline. Can I reference this files from my OC components?
 
 Yes. OC allows you to bundle all the resources a component needs inside itself (and takes care of putting all the stuff in place during the publishing), but you are free to link (absolutely) any other static asset inside your components' markup. OC will still need S3 for saving its stuff though: if you decide to share the same S3 bucket (probably because you already got a configured CDN on top of it) be careful! In particular, 
