@@ -13,13 +13,16 @@ Autocomplete is supported for Mac and Linux.
 
 To enable it in **zsh**, you should type:
 ```sh
-echo '. <(oc --completion)' >> .zshrc
+echo '. <(oc completion)' >> .zshrc
 ```
 
 To enable it in **bash**, you should type:
 ```sh
-oc --completion >> ~/oc.completion.sh
-echo 'source ~/oc.completion.sh' >> .bash_profile
+oc completion >> ~/.bashrc
+```
+or
+```sh
+oc completion >> ~/.bash_profile
 ```
 
 After enabling autocomplete you should reload the shell.
@@ -32,28 +35,42 @@ oc
 you should get the list of available commands:
 
 ```sh
-Usage: oc <command>
+Usage: oc <command> [options]
 
-command
-dev - Runs a local oc test registry in order to develop and test components
-init - Creates a new empty component in the current folder
-mock - Allows to mock configuration in order to facilitate local development
-preview - Runs a test page consuming a component
-publish - Publish a component
-registry - Shows, adds, removes oc registries to the current project
-version - Shows the cli version
+Commands:
+  dev <dirPath> [port] [baseUrl]                Runs a local oc test registry in order to develop and test components
+  init <componentName> [templateType]           Creates a new empty component [of either jade or handlebars template
+                                                type] in the current folder
+  mock <targetType> <targetName> <targetValue>  Allows to mock configuration in order to facilitate local development
+  preview <componentHref>                       Runs a test page consuming a component
+  publish <componentPath>                       Publish a component
+  registry <command>                            Manages oc registries in the current project
+  completion                                    generate bash completion script
 
+Options:
+  -h, --help  Show help                                                                                        [boolean]
+  --version   Show version number                                                                              [boolean]
 
 Hint: Run -h with any command to show the help
+
 ```
 
 
 ##dev
 Runs a local oc test registry in order to develop and test components
 
-Usage:
 ```sh
-oc dev <dirName> [port] [baseUrl] [--hotReloading=value [--fallbackRegistryUrl=value]]
+Usage: oc dev <dirName> [port] [baseUrl] [options]
+
+Options:
+  --fallbackRegistryUrl  Url to another registry which will be used by dev registry when component cannot be found in
+                         local registry
+  --hotReloading         Enables hot reloading. Note: when hot reloading is set to true, each request to the component
+                         will make the registry to create a new instance for the javascript closures to be loaded, while
+                         when false the instance will be recycled between components executions[boolean] [default: true]
+
+Examples:
+  oc dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
 ```
 
 
@@ -64,15 +81,15 @@ Parameters:
 |dirName|The name of the directory to watch, where the components are stored||
 |port|The port where to start a local oc instance. Default 3000||
 |baseUrl|The base url the component is hosted from. Default http://localhost:port/||
-|hotReloading|Default true, enables or not hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions|true,false|
-|fallbackRegistryUrl|Url to another registry which will be used by dev registry when component cannot be found in local registry. Example: --fallbackRegistryUrl=http://anotherhost:anotherport/||
 
 ##init
 Creates a new empty component in the current folder
 
-Usage:
 ```sh
-oc init <componentName> [templateType]
+Usage: oc init <componentName> [templateType]
+
+Examples:
+  oc init test-component jade
 ```
 
 
@@ -81,14 +98,17 @@ Parameters:
 |Name|Description|Choices|
 |----|-----------|-------|
 |componentName|The name of the component to create||
-|templateType|The component's template type. Options are jade or handlebars (default).||
+|templateType|The component's template type. Default handlebars|jade,handlebars|
 
 ##mock
 Allows to mock configuration in order to facilitate local development
 
-Usage:
 ```sh
-oc mock <targetType> <targetName> <targetValue>
+Usage: oc mock <targetType> <targetName> <targetValue>
+
+Examples:
+  oc mock plugin hash "always-returned-value"  Creates static mock for a "hash" plugin which always returns
+                                               "always-returned-value" value
 ```
 
 
@@ -103,9 +123,11 @@ Parameters:
 ##preview
 Runs a test page consuming a component
 
-Usage:
 ```sh
-oc preview <componentHref>
+Usage: oc preview <componentHref>
+
+Examples:
+  oc preview "http://localhost:3000/my-new-component/1.0.0/?param1=hello&name=Arthur"
 ```
 
 
@@ -118,9 +140,16 @@ Parameters:
 ##publish
 Publish a component
 
-Usage:
 ```sh
-oc publish <componentPath>
+Usage: oc publish <componentPath> [options]
+
+Options:
+  --password  password used to authenticate when publishing to registry
+  --username  username used to authenticate when publishing to registry
+
+Examples:
+  oc publish my-new-component/
+
 ```
 
 
@@ -133,23 +162,22 @@ Parameters:
 ##registry
 Shows, adds, removes oc registries to the current project
 
-Usage:
 ```sh
-oc registry <command> [parameter]
-```
+Usage: oc registry <command>
 
+Commands:
+  add <registryUrl>     Adds oc registries to the current project
+  ls                    Shows oc registries added to the current project
+  remove <registryUrl>  Removes oc registries from the current project
+
+Examples:
+  oc registry add http://my-registry.in.my.domain/
+  oc registry ls
+  oc registry remove http://my-registry.in.my.domain/
+```
 
 Parameters:
 
 |Name|Description|Choices|
 |----|-----------|-------|
-|command|Action: add, ls, or remove|add,ls,remove|
-|parameter|Parameter to perform the action||
-
-##version
-Shows the cli version
-
-Usage:
-```sh
-oc version
-```
+|registryUrl|url of registry||
