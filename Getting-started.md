@@ -4,7 +4,6 @@
   - [Template](#template)
   - [Basic server](#basic-server)
 - [Editing, debugging, testing](#editing-debugging-testing)
-- [Publishing to a registry](#publishing-to-a-registry)
 
 # Component creation
 
@@ -67,38 +66,13 @@ The basic package file `package.json` looks as follows:
   }
 }
 ```
-|Parameter|Type|Description|
-|---------|------|-------|
-|`name`|`string`|the component's name, by default the name of initialised component|
-|`description`|`string`|the component's description, by default an empty string|
-|`version`|`string`|the component's version, by default `1.0.0`|
-|`author`|`string`|the component's author - suggested format is `John Doe <john@doe.com>`|
-|`repository`|`string`|the component's repository|
-|`dependencies`|`object`|the npm modules the component requires|
-|`oc`|`object`|the data involved with the component|
-|`oc.container`|`boolean`|forces the component to be server-side rendered without being wrapped inside the `<oc-component />` tag.|
-|`oc.files`|`object`|non-static component files|
-|`oc.files.data`|`string`|the model provider's filename, by default `server.js`|
-|`oc.files.template`|`object`|represents the data involved with template - view, template engine|
-|`oc.files.template.src`|`string`|the view's filename, by default template.html|
-|`oc.files.template.type`|`string`|the template engine's type, by default `handlebars`|
-|`oc.files.static`|`array of strings`|An array of directories that contain static resources referenced from the component's markup|
-|`oc.minify`|`boolean`|Default `true`, will minify static css and js files during publishing|
-|`oc.parameters`|`object`|Describes the component's api. Used to auto-generate documentation and get requests validation. Each `key` is the parameter name|
-|`oc.parameters[key].mandatory`|`boolean`|Default `false`, if `true`, any request that does not include a valid value will be rejected with a `400` code.|
-|`oc.parameters[key].type`|`string`|Type of parameter, used for a basic validation check Allowed types are `string`, `boolean`, `number`. When parameter is not valid, request will be rejected with a `400` code|
-|`oc.parameters[key].description`|`string`| Used for auto-generated documentation|
-|`oc.parameters[key].example`|`string`| Used for auto-generated documentation|
-|oc.parameters[key].default|*|Default value of optional parameter - applied when value is not specified in the request|
-|`oc.plugins`|`array of strings`|the [plugins](Registry#plugins) the component requires|
-|`oc.renderInfo`|`boolean`|Default `true`, appends script, which adds rendered component information (name and version) to the `oc.renderedComponents` object|
-|`oc.state`|`string`|Describes the state of the component with a keyword. Suggested values are `active`, `experimental`, `deprecated`|
+[Complete list of package.json parameters](package.json-structure)
 
 ## Template
 
-Template represents the view of the component. Currently we support `handlebars` and `jade`. It can contain css under the `<style>` tag and cliend-side javascript under the `<script>` tag.
+The template represents the view of the component. Currently we support `handlebars` and `jade`. It can contain css under the `<style>` tag and client-side javascript under the `<script>` tag.
 
-Initialisation produces empty template file.
+Initialisation produces an empty template file.
 
 ## Basic server
 
@@ -112,9 +86,7 @@ module.exports.data = function(context, callback){
 };
 ```
 
-## Advanced Operations
-
-Look at [here](Advanced-operations).
+[Advanced server.js operations](Advanced-operations).
 
 # Editing, debugging, testing
 
@@ -143,16 +115,3 @@ oc preview http://localhost:3030/hello-world
 ```
 
 That's it. As soon as you make changes on the component, you will be able to refresh this page and see how it looks.
-
-# Publishing to a registry
-
-You will need an online registry connected to a library to do that. The only requisite is that a component with the same name and version cannot be already existing on that registry.
-```sh
-# you have to do the registry config first, just once
-oc registry add http://my-components-registry.mydomain.com
-
-# then, ship it
-oc publish hello-world/
-```
-
-Now, it should be there at `http://my-components-registry.mydomain.com/hello-world`.
