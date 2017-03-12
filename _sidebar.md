@@ -4,6 +4,7 @@
 
 ## Components
 - **[Getting started](Getting-started)**
+- **[package.json structure](package.json-structure)**
 - **[Advanced operations](Advanced-operations)**
 - **[Command Line Tool](Cli)**
 - **[Client-side operations](Browser-client)**
