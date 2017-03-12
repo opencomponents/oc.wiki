@@ -38,7 +38,7 @@ After publishing, components are immutable and semantic versioned.
 
 [Getting started with components](Getting-started)
 
-[Advanced operations](Advanced-operations)
+[Working on the server.js](The-server.js)
 
 ## Creation
 To create a folder containing the component:
