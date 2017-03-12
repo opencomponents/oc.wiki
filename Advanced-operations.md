@@ -107,7 +107,7 @@ Context aggregates request data, and the registry's context. It consists of the 
 |`renderComponents`|`function`|Needed to do server-side nested renderings. [renderComponents API](#rendercomponents-api)|
 |`requestHeaders`|`object`|represents the original request headers. When component is rendered client side this will be what is sent from the browser, when rendered server side, using oc-client, this will contain whatever the client has been configured to forward|
 |`setHeader`|`function`|Needed to set custom headers. Signature is (name, value)|
-|`staticPath`|`string`|represents the path to static resources i.e. images, styles, javascript files. This is required to [reference static resources to the view](#add-static-resource-to-the-component)|
+|`staticPath`|`string`|represents the path to static resources i.e. images, styles, javascript files. This is required to [reference static resources to the view](#add-static-resource-to-the-component) and **already includes a final slash** (this is relevant due to how S3 handles filePaths).|
 
 ## renderComponent API
 
