@@ -7,6 +7,7 @@
 - **[Advanced operations](Advanced-operations)**
 - **[Command Line Tool](Cli)**
 - **[Client-side operations](Browser-client)**
+- **[Publishing to a registry](Publishing-to-a-registry)**
 
 ## Consumers
 - **[Client-side rendering](Client-side-rendering)**
