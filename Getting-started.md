@@ -86,7 +86,7 @@ module.exports.data = function(context, callback){
 };
 ```
 
-[Advanced server.js operations](Advanced-operations).
+[Advanced server.js operations](The-server.js).
 
 # Editing, debugging, testing
 
