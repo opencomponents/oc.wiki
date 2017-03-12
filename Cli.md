@@ -63,11 +63,9 @@ Runs a local oc test registry in order to develop and test components
 Usage: oc dev <dirName> [port] [baseUrl] [options]
 
 Options:
-  --fallbackRegistryUrl  Url to another registry which will be used by dev registry when component cannot be found in
-                         local registry
-  --hotReloading         Enables hot reloading. Note: when hot reloading is set to true, each request to the component
-                         will make the registry to create a new instance for the javascript closures to be loaded, while
-                         when false the instance will be recycled between components executions[boolean] [default: true]
+  --fallbackRegistryUrl  Url to another registry which will be used by dev registry when component cannot be found in local registry
+  --hotReloading         Enables hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions [boolean] [default: true]
+  --verbose              Verbosity [boolean] [default: false]
 
 Examples:
   oc dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
