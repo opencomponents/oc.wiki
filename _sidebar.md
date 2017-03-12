@@ -4,11 +4,11 @@
 
 ## Components
 - **[Getting started](Getting-started)**
-- **[package.json structure](package.json-structure)**
-- **[Advanced operations](Advanced-operations)**
 - **[Command Line Tool](Cli)**
-- **[Client-side operations](Browser-client)**
+- **[package.json structure](package.json-structure)**
+- **[The server.js](The-server.js)**
 - **[Publishing to a registry](Publishing-to-a-registry)**
+- **[Client-side operations](Browser-client)**
 
 ## Consumers
 - **[Client-side rendering](Client-side-rendering)**
