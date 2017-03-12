@@ -1,5 +1,3 @@
-# The structure of a component's package.json
-
 The basic package file `package.json` looks as follows:
 
 ```js
