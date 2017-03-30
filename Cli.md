@@ -42,6 +42,7 @@ Commands:
   init <componentName> [templateType]           Creates a new empty component [of either jade or handlebars template
                                                 type] in the current folder
   mock <targetType> <targetName> <targetValue>  Allows to mock configuration in order to facilitate local development
+  package <componentPath>                       Creates the packaged component ready to be published
   preview <componentHref>                       Runs a test page consuming a component
   publish <componentPath>                       Publish a component
   registry <command>                            Manages oc registries in the current project
@@ -56,11 +57,11 @@ Hint: Run -h with any command to show the help
 ```
 
 
-##dev
+## dev
 Runs a local oc test registry in order to develop and test components
 
 ```sh
-Usage: oc dev <dirName> [port] [baseUrl] [options]
+Usage: oc dev <dirPath> [port] [baseUrl] [options]
 
 Options:
   --fallbackRegistryUrl  Url to another registry which will be used by dev registry when component cannot be found in local registry
@@ -76,11 +77,11 @@ Parameters:
 
 |Name|Description|Choices|
 |----|-----------|-------|
-|dirName|The name of the directory to watch, where the components are stored||
+|dirPath|The name of the directory to watch, where the components are stored||
 |port|The port where to start a local oc instance. Default 3000||
 |baseUrl|The base url the component is hosted from. Default http://localhost:port/||
 
-##init
+## init
 Creates a new empty component in the current folder
 
 ```sh
@@ -98,7 +99,7 @@ Parameters:
 |componentName|The name of the component to create||
 |templateType|The component's template type. Default handlebars|jade,handlebars|
 
-##mock
+## mock
 Allows to mock configuration in order to facilitate local development
 
 ```sh
@@ -118,7 +119,28 @@ Parameters:
 |targetName|The item to mock||
 |targetValue|The mocked value (static plugin) or the file to read (dynamic plugin)||
 
-##preview
+## package
+Creates the packaged component ready to be published
+
+```sh
+Usage: oc package <componentPath> [options]
+
+Options:
+  --compress  Create zipped file
+
+Examples:
+  oc publish my-new-component/
+
+```
+
+
+Parameters:
+
+|Name|Description|Choices|
+|----|-----------|-------|
+|componentPath|The path of the component to package||
+
+## preview
 Runs a test page consuming a component
 
 ```sh
@@ -135,7 +157,7 @@ Parameters:
 |----|-----------|-------|
 |componentHref|The name of the component to preview||
 
-##publish
+## publish
 Publish a component
 
 ```sh
@@ -157,7 +179,7 @@ Parameters:
 |----|-----------|-------|
 |componentPath|The path of the component to publish||
 
-##registry
+## registry
 Shows, adds, removes oc registries to the current project
 
 ```sh
