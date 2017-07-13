@@ -139,10 +139,12 @@ In this case you get the compiled view + the data, and you can do the rendering,
 
 When retrieving multiple components, a [batch POST endpoint](Registry-post-route) allows to make a single request to the API.
 
-* [Node.js library](https://github.com/opentable/oc/blob/master/client/README.md)
-* [Ruby library](https://github.com/opentable/ruby-oc)
-* [Rails plugin](https://github.com/opentable/opencomponents-rails)
-* [Sinatra plugin](https://github.com/opentable/sinatra-opencomponents)
+* [Javascript browser client](https://github.com/opencomponents/oc-client-browser)
+* [Javascript Node.js client](https://github.com/opencomponents/oc-client-node)
+* [PHP client](https://github.com/opencomponents/oc-client-php)
+* [Ruby client](https://github.com/opencomponents/ruby-oc)
+* [Rails client](https://github.com/opencomponents/opencomponents-rails)
+* [Sinatra client](https://github.com/opencomponents/sinatra-opencomponents)
 
 # Install the cli
 
