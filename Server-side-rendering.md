@@ -27,7 +27,7 @@ Nevertheless, for improving caching and response size, when using the `node.js` 
   },
   "template": {
     "src": "https://s3.amazonaws.com/your-s3-bucket/components/hello-world/1.0.0/template.js",
-    "type": "handlebars",
+    "type": "oc-template-handlebars",
     "key": "cad2a9671257d5033d2abfd739b1660993021d02"
   },
   "type": "oc-component",
