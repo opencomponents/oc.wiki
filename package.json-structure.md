@@ -9,10 +9,13 @@ The basic package file `package.json` looks as follows:
     "files": {
       "data": "server.js",
       "template": {
-        "src": "template.html",
-        "type": "handlebars"
+        "src": "template.hbs",
+        "type": "oc-template-handlebars"
       }
     }
+  },
+  "devDependencies": {
+    "oc-template-handlebars-compiler": "6.0.8"
   }
 }
 ```
@@ -24,6 +27,7 @@ The basic package file `package.json` looks as follows:
 |`author`|`string`|the component's author - suggested format is `John Doe <john@doe.com>`|
 |`repository`|`string`|the component's repository|
 |`dependencies`|`object`|the npm modules the component requires|
+|`devDependencies`|`object`|the npm modules the component requires in order to be packaged. By convention templateTypeX will require a devDependency called templateTypeX-compiler |
 |`oc`|`object`|the data involved with the component|
 |`oc.container`|`boolean`|forces the component to be server-side rendered without being wrapped inside the `<oc-component />` tag.|
 |`oc.files`|`object`|non-static component files|

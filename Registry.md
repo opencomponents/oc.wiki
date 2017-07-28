@@ -86,6 +86,7 @@ registry.register({
 |<sub>baseUrl</sub>|string|yes|sets the URL which will be used to compose the components' URLs. This needs to be the registry's public url|
 |<sub>customHeadersToSkipOnWeakVersion</sub>|`array`|no|the custom headers to skip when serving a component requested by a weak version (eg. 1.x.x rather than 1.2.3). This is useful, for instance, in case of components that have quite static logic, setting cache headers - so that it makes sense in order to implement reactive consumers' caches|
 |<sub>dependencies</sub>|array|no|the npm modules available for components logic|
+|<sub>templates</sub>|array|no|the templates available allowed on the registry. Will extend the default base templates of ['oc-template-jade', 'oc-template-handlebars']  |
 |<sub>env</sub>|object|no|sets the registry environment|
 |<sub>env.name</sub>|string|no|sets the environment name|
 |<sub>executionTimeout</sub>|number (seconds)|no|timeout for component's server execution time|

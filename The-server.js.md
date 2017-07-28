@@ -154,10 +154,13 @@ First step is to prepare `package.json` file. It is necessary to add `static` pr
       "data": "server.js",
       "template": {
         "src": "template.html",
-        "type": "handlebars"
+        "type": "oc-template-handlebars"
       },
       "static": ["public"]
     }
+  },
+  "devDependencies": {
+    "oc-template-handlebars-compiler": "6.0.8"
   }
 }
 ```
