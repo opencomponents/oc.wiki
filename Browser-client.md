@@ -125,4 +125,4 @@ cons templates = oc.registerTemplates([{
 }]);
 ```
 
-[Learn more about the templates system](../The-template-system)
+[Learn more about the templates system](https://github.com/opentable/oc/wiki/The-template-system)
