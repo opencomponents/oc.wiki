@@ -1,13 +1,13 @@
 ## Warning
 ## Intro
 ## Using templates
-### To build/publish components (CLI)
-### Registry
+### With the CLI
+### On the Registry
 - Whitelisting templates (conf)
-### Client
+### Client-side rendering
 - Configuring oc-client-browser with templates (Link to browser.client configuration API doc for extra info)
 - context.templates
-### SSR (WIP)
+### Server-side rendering (WIP)
 ## Building templates
 ### Renderer
 ### Compiler
