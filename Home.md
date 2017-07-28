@@ -28,17 +28,17 @@ A component is a directory composed by
 
 |File|Description|
 |--------------------|-------------|
-|`package.json`|The component definition, dependencies, and more.|
-|`view.html`|The view containing the markup. Currently we support `Handlebars` and `Jade`. It can contain some CSS under the `<style>` tag and client-side Javascript under the `<script>` tag.|
-|`server.js` (optional)|If the component has some logic, including consuming services, this is the entity that will produce the view-model to compile the view.|
-|static contents (optional)|Images, Javascript, and files that will be referenced in the HTML markup.|
+|`package`|The component definition, dependencies, and more.|
+|`view`|The view in charge to output the final markup. OC support  `Handlebars` and `Jade` out of the box, but come with a powerful template system to support components built with any javascript UI framework like `React`, `Angular`, `Vue`...|
+|`server` (optional)|If the component need logic, including consuming services, this is the entity that will produce the view-model to compile the view.|
+|static assets (optional)|Images, Javascript, and files to be uploaded to the CDN and referenced in the HTML markup. |
 |*|Any other files that will be useful for the development such as tests, docs, etc.|
 
 After publishing, components are immutable and semantic versioned.
 
 [Getting started with components](Getting-started)
 
-[Working on the server.js](The-server.js)
+[Working on the server](The-server.js)
 
 ## Creation
 To create a folder containing the component:
