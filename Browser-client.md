@@ -34,14 +34,15 @@ To customise the library settings, you need to expose them before the client. Ex
 
 Available settings:
 
-|Parameter|type|default|description|
+|Parameter|type|description|default|
 |---------|----|-------|-----------|
-|`debug`|`boolean`|false|When `true`, prints stuff in the console|
-|`loadingMessage`|`string`||The message shown inside the component's container during loading|
-|`retryInterval`|`number` (milliseconds)|5000|Retry interval for when component rendering fails|
-|`retryLimit`|`number`|30|Max number of retries when component rendering fails|
-|`retrySendNumber`|`boolean`|true|Appends an `__ocRetry=(number)` to a request to mark the retry number. This is a quite powerful feature that you can handle in the server-side logic in order to make your component even behave differently in case something is going wrong|
-|`tag`|`string`|`oc-component`|The html tag you want to use for your components in the page|
+|`debug`|`boolean`|When `true`, prints stuff in the console|false|
+|`loadingMessage`|`string`|The message shown inside the component's container during loading||
+|`retryInterval`|`number` (milliseconds)|Retry interval for when component rendering fails|5000|
+|`retryLimit`|`number`|Max number of retries when component rendering fails|30|
+|`retrySendNumber`|`boolean`|Appends an `__ocRetry=(number)` to a request to mark the retry number. This is a quite powerful feature that you can handle in the server-side logic in order to make your component even behave differently in case something is going wrong|true|
+|`templates`|`array`|The configuration needed for performing client-side rendering of specific template types.|`[{"type": "oc-template-jade","externals": [{"global": "jade","url": "https://unpkg.com/jade-legacy@1.11.1/runtime.js"}]},{"type": "oc-template-handlebars","externals": [{"global": "Handlebars","url": "https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.0.6/handlebars.runtime.min.js"}]}]`|
+|`tag`|`string`|The html tag you want to use for your components in the page|`oc-component`|
 
 ### oc.build (options)
 
@@ -107,3 +108,21 @@ oc.require('_', 'https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/unde
   console.log(_.first([1, 2]));
 });
 ```
+
+### oc. registerTemplates (`[templates]`)
+
+Allow to add support for client-side rendering for specific templates after the client has been already initialized and configured. It accepts an array of templates configuration and returns an array of all the templates configured.
+
+Example:
+
+```js
+cons templates = oc.registerTemplates([{
+  "type": "custom-react-template",
+  "externals": [{
+    "global": "React",
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/react/15.6.1/react.min.js"
+  }]
+}]);
+```
+
+[Learn more about the templates system](../The-template-system)
