@@ -5,7 +5,7 @@
 # Install the cli
 To install cli, you should type:
 ```sh
-npm install oc -g
+$ npm install oc -g
 ```
 
 # Configure autocomplete
@@ -28,176 +28,205 @@ oc completion >> ~/.bash_profile
 After enabling autocomplete you should reload the shell.
 
 # Commands
-When you type **oc** in your command line:
+
+Basic usage:
+
 ```sh
-oc
+$ oc <command> [options]
 ```
-you should get the list of available commands:
-
-```sh
-Usage: oc <command> [options]
-
-Commands:
-  dev <dirPath> [port] [baseUrl]                Runs a local oc test registry in order to develop and test components
-  init <componentName> [templateType]           Creates a new empty component [of either jade or handlebars template
-                                                type] in the current folder
-  mock <targetType> <targetName> <targetValue>  Allows to mock configuration in order to facilitate local development
-  package <componentPath>                       Creates the packaged component ready to be published
-  preview <componentHref>                       Runs a test page consuming a component
-  publish <componentPath>                       Publish a component
-  registry <command>                            Manages oc registries in the current project
-  completion                                    generate bash completion script
-
-Options:
-  -h, --help  Show help                                                                                        [boolean]
-  --version   Show version number                                                                              [boolean]
 
 Hint: Run -h with any command to show the help
 
-```
+For a list of all the available commands, ype **oc** in your terminal
 
+```sh
+$ oc
+```
+***
 
 ## dev
 Runs a local oc test registry in order to develop and test components
 
+### Usage:
 ```sh
-Usage: oc dev <dirPath> [port] [baseUrl] [options]
-
-Options:
-  --fallbackRegistryUrl  Url to another registry which will be used by dev registry when component cannot be found in local registry
-  --hotReloading         Enables hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions [boolean] [default: true]
-  --verbose              Verbosity [boolean] [default: false]
-
-Examples:
-  oc dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
+$ oc dev <dirPath> [port] [baseUrl] [options]
 ```
 
+### Parameters:
 
-Parameters:
-
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|dirPath|The name of the directory to watch, where the components are stored||
-|port|The port where to start a local oc instance. Default 3000||
-|baseUrl|The base url the component is hosted from. Default http://localhost:port/||
+|`dirPath`|The name of the directory to watch, where the components are stored|
+|`port`|The port where to start a local oc instance. |3000|
+|`baseUrl`|The base url the component is hosted from.|http://localhost:port/|
+
+### Options:
+
+|Name|Description|Default|
+|-----|----------|-------|
+|`--fallbackRegistryUrlUrl`|Url to another registry which will be used by dev registry when component cannot be found in local registry|empty|
+|`--hotReloading`|Enables hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions| true |
+|`--verbose`|Verbosity| false|
+
+### Example:
+```sh
+$ dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
+```
+***
 
 ## init
 Creates a new empty component in the current folder
 
-```sh
-Usage: oc init <componentName> [templateType]
+### Usage: 
 
-Examples:
-  oc init test-component jade
+```sh
+$ oc init <componentName> [templateType]
 ```
 
+### Parameters:
 
-Parameters:
-
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|componentName|The name of the component to create||
-|templateType|The component's template type. Default handlebars|jade,handlebars|
+|`componentName`|The name of the component to create|
+|`templateType`|The name of the published template module on npm|oc-template-handlebars|
+
+### Example:
+```sh
+$ oc init test-component oc-template-jade
+```
+
+***
 
 ## mock
 Allows to mock configuration in order to facilitate local development
 
+### Usage
 ```sh
-Usage: oc mock <targetType> <targetName> <targetValue>
-
-Examples:
-  oc mock plugin hash "always-returned-value"  Creates static mock for a "hash" plugin which always returns
-                                               "always-returned-value" value
+$ oc mock <targetType> <targetName> <targetValue>
 ```
 
+### Parameters:
 
-Parameters:
-
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|targetType|The type of item to mock|plugin|
-|targetName|The item to mock||
-|targetValue|The mocked value (static plugin) or the file to read (dynamic plugin)||
+|`targetType`|The type of item to mock||
+|`targetName`|The item to mock||
+|`targetValue`|The mocked value (static plugin) or the file to read (dynamic plugin)||
+
+
+### Example:
+```sh
+$ oc mock plugin hash "always-returned-value"
+```
+Creates static mock for a "hash" plugin which always returns "always-returned-value" value
+
+***
+
 
 ## package
 Creates the packaged component ready to be published
 
+### Usage:
+
 ```sh
-Usage: oc package <componentPath> [options]
-
-Options:
-  --compress  Create zipped file
-
-Examples:
-  oc publish my-new-component/
-
+$ oc package <componentPath> [options]
 ```
 
+### Parameters:
 
-Parameters:
-
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|componentPath|The path of the component to package||
+|`componentPath`|The path of the component to package||
+
+### Options:
+
+|Name|Description|Default|
+|----|-----------|-------|
+|`--compress`|Create zipped file|false|
+
+
+### Example:
+```
+$ oc publish my-new-component/
+```
+
+***
 
 ## preview
 Runs a test page consuming a component
 
+### Usage:
 ```sh
-Usage: oc preview <componentHref>
-
-Examples:
-  oc preview "http://localhost:3000/my-new-component/1.0.0/?param1=hello&name=Arthur"
+$ oc preview <componentHref>
 ```
 
+### Parameters:
 
-Parameters:
-
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|componentHref|The name of the component to preview||
+|`componentHref`|The name of the component to preview||
+
+
+### Examples:
+```sh
+$ oc preview "http://localhost:3000/my-new-component/1.0.0/?param1=hello&name=Arthur"
+```
+
+***
 
 ## publish
 Publish a component
 
+### Usage:
 ```sh
-Usage: oc publish <componentPath> [options]
-
-Options:
-  --password  password used to authenticate when publishing to registry
-  --username  username used to authenticate when publishing to registry
-
-Examples:
-  oc publish my-new-component/
-
+$ oc publish <componentPath> [options]
 ```
 
-
-Parameters:
-
-|Name|Description|Choices|
+### Parameters:
+|Name|Description|Default|
 |----|-----------|-------|
-|componentPath|The path of the component to publish||
+|`componentPath`|The path of the component to publish||
+
+### Options:
+|Name|Description|Default|
+|----|-----------|-------|
+|`--password`|password used to authenticate when publishing to registry||
+|`--username`|username used to authenticate when publishing to registry||
+
+### Examples:
+```sh
+$ oc publish my-new-component/
+```
+
+***
 
 ## registry
 Shows, adds, removes oc registries to the current project
 
+### Usage:
 ```sh
-Usage: oc registry <command>
-
-Commands:
-  add <registryUrl>     Adds oc registries to the current project
-  ls                    Shows oc registries added to the current project
-  remove <registryUrl>  Removes oc registries from the current project
-
-Examples:
-  oc registry add http://my-registry.in.my.domain/
-  oc registry ls
-  oc registry remove http://my-registry.in.my.domain/
+$ oc registry <command>
 ```
 
-Parameters:
+### Parameters:
 
-|Name|Description|Choices|
+|Name|Description|Default|
 |----|-----------|-------|
-|registryUrl|url of registry||
+|`registryUrl`|url of registry||
+
+### Commands:
+
+|Name|Description|Default|
+|----|-----------|-------|
+|`add <registryUrl>`|Adds oc registries to the current project||
+|`ls`|Shows oc registries added to the current project||
+|`remove <registryUrl>`|Removes oc registries from the current project||
+
+
+### Examples:
+```
+$ oc registry add http://my-registry.in.my.domain/
+$ oc registry ls
+$ oc registry remove http://my-registry.in.my.domain/
+```
+
