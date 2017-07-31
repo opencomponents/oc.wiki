@@ -20,4 +20,5 @@
 
 ## Miscellaneous
 - **[Architecture overview](Architecture-overview)**
+- **[Template system](The-template-system)**
 - **[F.A.Q.](F.A.Q)**
