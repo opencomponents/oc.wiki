@@ -1,5 +1,5 @@
 ## Warning
-> The template system still in development mode. While base templates (`oc-template-jade` and `oc-template-handlebars`) fully support legacy template types (`handlebars` and `jade`), and can be safely used in production. 
+> The template system still in development. While base templates (`oc-template-jade` and `oc-template-handlebars`) fully support legacy template types (`handlebars` and `jade`), and can be safely used in production. 
 **The use of custom templates in production is discourage at this moment.**
  
 ## Intro
