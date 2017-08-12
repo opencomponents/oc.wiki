@@ -67,6 +67,7 @@ $ oc dev <dirPath> [port] [baseUrl] [options]
 |`--fallbackRegistryUrlUrl`|Url to another registry which will be used by dev registry when component cannot be found in local registry|empty|
 |`--hotReloading`|Enables hot reloading. Note: when hot reloading is set to true, each request to the component will make the registry to create a new instance for the javascript closures to be loaded, while when false the instance will be recycled between components executions| true |
 |`--verbose`|Verbosity| false|
+|`--watch`|enable the watcher| true|
 
 ### Example:
 ```sh
