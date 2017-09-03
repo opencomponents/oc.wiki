@@ -87,7 +87,6 @@ registry.register({
 |<sub>customHeadersToSkipOnWeakVersion</sub>|`array`|no|the custom headers to skip when serving a component requested by a weak version (eg. 1.x.x rather than 1.2.3). This is useful, for instance, in case of components that have quite static logic, setting cache headers - so that it makes sense in order to implement reactive consumers' caches|
 |<sub>dependencies</sub>|array|no|the npm modules available for components logic|
 |<sub>discovery</sub>|boolean|no|Enable registry UI. Default: true|
-|<sub>templates</sub>|array|no|the templates available allowed on the registry. Will extend the default base templates of [require('oc-template-jade'), require('oc-template-handlebars')]  |
 |<sub>env</sub>|object|no|sets the registry environment|
 |<sub>env.name</sub>|string|no|sets the environment name|
 |<sub>executionTimeout</sub>|number (seconds)|no|timeout for component's server execution time|
@@ -106,6 +105,7 @@ registry.register({
 |<sub>routes[index].method</sub>|string|no|sets verb|
 |<sub>routes[index].handler</sub>|function|no|sets function handler for routed action [Look at the example](#routes-example)|
 |<sub>s3</sub>|object|yes|sets the Amazon S3 credentials|
+|<sub>s3.agentProxy</sub>|instance of http agent|no|allows to interact with aws API via a custom agent and a proxy. Usage: `agentProxy = require('proxy-agent')('https://yourproxy.com');`|
 |<sub>s3.bucket</sub>|string|yes|sets S3 bucket|
 |<sub>s3.componentsDir</sub>|string|yes|the path where the data will be saved inside the bucket|
 |<sub>s3.key</sub>|string|no|sets S3 access key. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
@@ -114,6 +114,7 @@ registry.register({
 |<sub>s3.secret</sub>|string|no|sets S3 secret. User should either specify both key/secret or skip both when leveraging IAM Role based S3 access from EC2|
 |<sub>s3.timeout</sub>|number (milliseconds)|no|default `10000`, optionally sets the timeout for s3 requests.|
 |<sub>tempDir</sub>|string|no|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
+|<sub>templates</sub>|array|no|the templates available allowed on the registry. Will extend the default base templates of [require('oc-template-jade'), require('oc-template-handlebars')]  |
 |<sub>verbosity</sub>|number|no|default `0`, sets the `console.log` verbosity during the execution|
 
 ## Publish validation example
