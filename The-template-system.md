@@ -47,7 +47,7 @@ The registry need to be configured with the templates you want to allow:
 ```js
 const configuration = {
 ...
-templates: ['oc-template-extra', 'oc-template-plus']
+templates: [require('oc-template-extra'), require('oc-template-plus')]
 ...
 }
 ```
