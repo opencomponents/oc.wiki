@@ -109,6 +109,19 @@ oc.require('_', 'https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/unde
 });
 ```
 
+### oc.requireSeries ([externalDependenciesToLoad], callback)
+
+A little utility built around oc.require. Loads a series of dependencies in the given order, and then fires the callback.
+This is particularly useful in case we want to use multiple javascript dependencies that depends on each-other and we want to load them only if the container does not exposes them on the global scope.
+
+Example:
+
+```js
+oc.requireSeries([{global: 'React', url: 'cdn/react.js'}, {global: 'ReactDOM', url: 'cdn/react-dom.js'}], function(_){
+  // You can now use React and ReactDOM here
+});
+```
+
 ### oc. registerTemplates (`[templates]`)
 
 Allow to add support for client-side rendering for specific templates after the client has been already initialized and configured. It accepts an array of templates configuration and returns an array of all the templates configured.
