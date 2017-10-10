@@ -117,7 +117,13 @@ This is particularly useful in case we want to use multiple javascript dependenc
 Example:
 
 ```js
-oc.requireSeries([{global: 'React', url: 'cdn/react.js'}, {global: 'ReactDOM', url: 'cdn/react-dom.js'}], function(_){
+oc.requireSeries([{
+  global: 'React',
+  url: 'https://cdn.com/.../react.js'
+}, {
+  global: 'ReactDOM',
+  url: 'htpss://cdn.com/.../react-dom.js'
+}], function(){
   // You can now use React and ReactDOM here
 });
 ```
