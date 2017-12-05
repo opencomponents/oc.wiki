@@ -92,4 +92,7 @@ As a note, supported templates on the registry are now exposed via `context.temp
 At the moment `oc-template-handlebars` and `oc-template-jade` support server-side rendering (SSR) as you would expect for the legacy `handlebars` and `jade` components. We are currently work to extend the template system to allow for to support SSR for any type of template.
 
 ## Building templates
-Please check [oc-template-jade](https://github.com/opencomponents/base-templates/tree/master/packages/oc-template-jade) and [oc-template-handlebars](https://github.com/opencomponents/base-templates/tree/master/packages/oc-template-handlebars) as a reference.
+Please check the following templates as a reference:
+- [oc-template-jade](https://github.com/opencomponents/base-templates/tree/master/packages/oc-template-jade)
+- [oc-template-handlebars](https://github.com/opencomponents/base-templates/tree/master/packages/oc-template-handlebars)
+- [oc-template-react](https://github.com/opencomponents/oc-template-react)
