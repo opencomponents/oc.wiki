@@ -7,7 +7,7 @@ Index
   * [oc.events.on](https://github.com/opentable/oc/wiki/Browser-client#oceventsoneventname-callback)
   * [oc.events.fire](https://github.com/opentable/oc/wiki/Browser-client#oceventsfireeventname--data)
   * [oc.events.reset](https://github.com/opentable/oc/wiki/Browser-client#oceventsreset)
-  * [oc.getData](https://github.com/opentable/oc/wiki/Browser-client#ocgetdata)
+  * [oc.getData](https://github.com/opentable/oc/wiki/Browser-client#ocgetdataoptions-callback)
   * [oc.registerTemplates](https://github.com/opentable/oc/wiki/Browser-client#oc-registertemplates-templates)
   * [oc.renderNestedComponent](https://github.com/opentable/oc/wiki/Browser-client#ocrendernestedcomponent-el-callback)
   * [oc.renderUnloadedComponents](https://github.com/opentable/oc/wiki/Browser-client#ocrenderunloadedcomponents-)
