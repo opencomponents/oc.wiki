@@ -2,12 +2,12 @@ Index
 * [Including the script](https://github.com/opentable/oc/wiki/Browser-client#including-the-script)
 * [How to use client-side functionalities](https://github.com/opentable/oc/wiki/Browser-client#how-to-use-client-side-functionalities)
 * [oc custom settings](https://github.com/opentable/oc/wiki/Browser-client#oc-custom-settings)
-* [API](https://github.com/opentable/oc/wiki/Browser-client#API)
+* [API](https://github.com/opentable/oc/wiki/Browser-client#api)
   * [oc.build](https://github.com/opentable/oc/wiki/Browser-client#ocbuild-options)
   * [oc.events.on](https://github.com/opentable/oc/wiki/Browser-client#oceventsoneventname-callback)
   * [oc.events.fire](https://github.com/opentable/oc/wiki/Browser-client#oceventsfireeventname--data)
   * [oc.events.reset](https://github.com/opentable/oc/wiki/Browser-client#oceventsreset)
-  * oc.getData
+  * [oc.getData](https://github.com/opentable/oc/wiki/Browser-client#ocgetdata)
   * [oc.registerTemplates](https://github.com/opentable/oc/wiki/Browser-client#oc-registertemplates-templates)
   * [oc.renderNestedComponent](https://github.com/opentable/oc/wiki/Browser-client#ocrendernestedcomponent-el-callback)
   * [oc.renderUnloadedComponents](https://github.com/opentable/oc/wiki/Browser-client#ocrenderunloadedcomponents-)
@@ -53,6 +53,7 @@ Available settings:
 |Parameter|type|description|default|
 |---------|----|-------|-----------|
 |`debug`|`boolean`|When `true`, prints stuff in the console|false|
+|`globalParameters`|`object`|When provided, all the calls to client-side rendering or getData() will append the globalParameters to all the components|{}|
 |`loadingMessage`|`string`|The message shown inside the component's container during loading||
 |`retryInterval`|`number` (milliseconds)|Retry interval for when component rendering fails|5000|
 |`retryLimit`|`number`|Max number of retries when component rendering fails|30|
@@ -105,6 +106,19 @@ This is for firing an event and optionally attach an object to it.
 ### oc.events.reset();
 
 This is for removing all the subscriptions to all events.
+
+### oc.getData(options, callback);
+
+This is to postback to component's server.js and get just the data back. Callback's signature is (err, json).
+
+|Parameter|type|description|
+|---------|----|-----------|
+|`baseUrl`|`string`|The base url of the registry|
+|`name`|`string`|The component's name|
+|`parameters`|`array of objects` (optional)|The component's parameters|
+|`version`|`string` (optional)|The component's version|
+
+Options
 
 ### oc.renderNestedComponent ($el, callback);
 
