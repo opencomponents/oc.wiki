@@ -109,7 +109,7 @@ This is for removing all the subscriptions to all events.
 
 ### oc.getData(options, callback);
 
-This is to postback to component's server.js and get just the data back. Callback's signature is (err, json).
+This is to postback to component's server.js and get just the data back. Callback's signature is (err, json). Options are:
 
 |Parameter|type|description|
 |---------|----|-----------|
@@ -117,8 +117,6 @@ This is to postback to component's server.js and get just the data back. Callbac
 |`name`|`string`|The component's name|
 |`parameters`|`array of objects` (optional)|The component's parameters|
 |`version`|`string` (optional)|The component's version|
-
-Options
 
 ### oc.renderNestedComponent ($el, callback);
 
