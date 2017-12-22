@@ -1,3 +1,19 @@
+Index
+* [Including the script](https://github.com/opentable/oc/wiki/Browser-client#including-the-script)
+* [How to use client-side functionalities](https://github.com/opentable/oc/wiki/Browser-client#how-to-use-client-side-functionalities)
+* [oc custom settings](https://github.com/opentable/oc/wiki/Browser-client#oc-custom-settings)
+* [API](https://github.com/opentable/oc/wiki/Browser-client#API)
+  * [oc.build](https://github.com/opentable/oc/wiki/Browser-client#ocbuild-options)
+  * [oc.events.on](https://github.com/opentable/oc/wiki/Browser-client#oceventsoneventname-callback)
+  * [oc.events.fire](https://github.com/opentable/oc/wiki/Browser-client#oceventsfireeventname--data)
+  * [oc.events.reset](https://github.com/opentable/oc/wiki/Browser-client#oceventsreset)
+  * oc.getData
+  * [oc.registerTemplates](https://github.com/opentable/oc/wiki/Browser-client#oc-registertemplates-templates)
+  * [oc.renderNestedComponent](https://github.com/opentable/oc/wiki/Browser-client#ocrendernestedcomponent-el-callback)
+  * [oc.renderUnloadedComponents](https://github.com/opentable/oc/wiki/Browser-client#ocrenderunloadedcomponents-)
+  * [oc.require](https://github.com/opentable/oc/wiki/Browser-client#ocrequire-namespace-url-callback)
+  * [oc.requireSeries](https://github.com/opentable/oc/wiki/Browser-client#ocrequireseries-externaldependenciestoload-callback)
+
 When using the oc library, oc exposes a set of functionalities on the `window.oc` namespace.
 
 ## Including the script
@@ -43,6 +59,8 @@ Available settings:
 |`retrySendNumber`|`boolean`|Appends an `__ocRetry=(number)` to a request to mark the retry number. This is a quite powerful feature that you can handle in the server-side logic in order to make your component even behave differently in case something is going wrong|true|
 |`templates`|`array`|The configuration needed for performing client-side rendering of specific template types.|`[{"type": "oc-template-jade","externals": [{"global": "jade","url": "https://unpkg.com/jade-legacy@1.11.1/runtime.js"}]},{"type": "oc-template-handlebars","externals": [{"global": "Handlebars","url": "https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.0.6/handlebars.runtime.min.js"}]}]`|
 |`tag`|`string`|The html tag you want to use for your components in the page|`oc-component`|
+
+## API
 
 ### oc.build (options)
 
@@ -92,6 +110,24 @@ This is for removing all the subscriptions to all events.
 
 Given a jQuery selected $el <oc-component> element, renders it and then executes the callback function.
 
+### oc. registerTemplates (`[templates]`)
+
+Allow to add support for client-side rendering for specific templates after the client has been already initialized and configured. It accepts an array of templates configuration and returns an array of all the templates configured.
+
+Example:
+
+```js
+cons templates = oc.registerTemplates([{
+  "type": "custom-react-template",
+  "externals": [{
+    "global": "React",
+    "url": "https://cdnjs.cloudflare.com/ajax/libs/react/15.6.1/react.min.js"
+  }]
+}]);
+```
+
+[Learn more about the templates system](https://github.com/opentable/oc/wiki/The-template-system)
+
 ### oc.renderUnloadedComponents ()
 
 Scans the DOM looking for unrendered components and does the rendering. It may be a little bit expensive, so in case you know where the component is, use [renderNestedComponent](#ocrendernestedcomponent-el-callback) instead.
@@ -127,21 +163,3 @@ oc.requireSeries([{
   // You can now use React and ReactDOM here
 });
 ```
-
-### oc. registerTemplates (`[templates]`)
-
-Allow to add support for client-side rendering for specific templates after the client has been already initialized and configured. It accepts an array of templates configuration and returns an array of all the templates configured.
-
-Example:
-
-```js
-cons templates = oc.registerTemplates([{
-  "type": "custom-react-template",
-  "externals": [{
-    "global": "React",
-    "url": "https://cdnjs.cloudflare.com/ajax/libs/react/15.6.1/react.min.js"
-  }]
-}]);
-```
-
-[Learn more about the templates system](https://github.com/opentable/oc/wiki/The-template-system)
