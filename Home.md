@@ -156,7 +156,9 @@ oc
 
 # Setup a library
 
-At the moment the only supported library is Amazon S3. Create an account and get the API credentials; you will need them while setting up the registry.
+At the moment the only supported libraries are Amazon S3 & Google Storage. 
+* S3 - Create an account and for S3 get the API credentials; you will need them while setting up the registry.
+* Google Storage - Create an account and setup your [gcloud](https://cloud.google.com/sdk/docs/#install_the_latest_cloud_tools_version_cloudsdk_current_version) cli.
 
 # Setup a registry
 
@@ -167,6 +169,8 @@ mkdir oc-registry && cd oc-registry
 npm init
 npm install oc --save
 ```
+
+For Google Storage registry configuration's documentation, [look at this page](Registry-Using-Google-Storage).
 
 Then on the entry point, what you need on an `index.js` file is:
 
