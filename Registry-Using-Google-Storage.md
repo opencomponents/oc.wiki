@@ -1,3 +1,8 @@
+To use Google Storage make sure you have an account and credentials.  When running on a server don't forget to set your `GOOGLE_APPLICATION_CREDENTIALS` environment variable to the path of your authentication json.
+
+[Setting Up Authentication for Server to Server Production Applications](https://cloud.google.com/docs/authentication/production)
+
+
 Install the oc-gs-storage-adapter
 
 ```
