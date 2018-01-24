@@ -17,7 +17,7 @@ Yes! Either you use Cloudfront or any other vendor's on top of the S3, you will 
 
 ### Can I avoid using S3?
 
-There is no support for other vendors at the moment. But if you feel like you would get some value on integrating other vendors or investigating other approaches, let us know, we would be happy to discuss that, especially if you would be able to contribute with some Pull Requests. Just open an issue first and join the conversation!
+Yes! There is support For Google Storage, [look at this page](Registry-Using-Google-Storage).. But if you feel like you would get some value on integrating other vendors or investigating other approaches, let us know, we would be happy to discuss that, especially if you would be able to contribute with some Pull Requests. Just open an issue first and join the conversation!
 
 ### I already use S3 to save my assets via a consolidated build pipeline. Can I reference this files from my OC components?
 
