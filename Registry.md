@@ -18,6 +18,7 @@ npm init
 npm install oc --save
 touch index.js
 ```
+For Google Storage registry configuration's documentation, [look at this page](Registry-Using-Google-Storage).
 
 This is the `index.js` content:
 ```js
