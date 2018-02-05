@@ -1,9 +1,5 @@
-## Warning
-> The template system still in development. While base templates (`oc-template-jade` and `oc-template-handlebars`) fully support legacy template types (`handlebars` and `jade`), and can be safely used in production. 
-**The use of custom templates in production is discourage at this moment.**
- 
 ## Intro
-The template system enable building components with richer client-side libraries other than the currently supported engines (handlebars and jade). One of the goal of this API is to make react a first class citizen of OC without having to lock the platform around it but allowing other technologies to be easily swapped in the future if wanted/needed.
+The template system enable building components with richer client-side libraries other than the currently supported engines (handlebars and jade). One of the goal of this API is to make react a first class citizen of OC without having to lock the platform around it but allowing other technologies to be easily swapped in the future if wanted/needed. At the moment OC come with `oc-template-jade` and `oc-template-handlebars` as default. Feel free to fork any of those template, or the `oc-template-react`, or simply build your own from scratch in case you need a custom template.
 
 Ideally  component creators should only care of handling data in order to provide a viewModel within the dataProvider and build the viewLayer using a specific library/fw (i.e. react). The template should hide all the complexity away in order to compile/optimize the client bundle, perform server-side-rendering, and all the related wiring. In order to do so, templates have full access over the whole compilation/packaging phase and provide the information needed for clients to consume and handle such components.
 
@@ -88,8 +84,8 @@ Check the [browser client documentation](https://github.com/opentable/oc/wiki/Br
 #### templates exposed in context
 As a note, supported templates on the registry are now exposed via `context.templates` on the dataProvider, this allow for example, for components to be able to dynamically configure the browser client. See the [oc-client code](https://github.com/opentable/oc/blob/master/src/components/oc-client/server.js#L4-L5) as an example.
 
-### Server-side rendering (WIP)
-At the moment `oc-template-handlebars` and `oc-template-jade` support server-side rendering (SSR) as you would expect for the legacy `handlebars` and `jade` components. We are currently work to extend the template system to allow for to support SSR for any type of template.
+### Server-side rendering
+At the moment `oc-template-handlebars`, `oc-template-jade` and `oc-template-react` support server-side rendering (SSR) as you would expect for the legacy `handlebars` and `jade` components.
 
 ## Building templates
 Please check the following templates as a reference:
