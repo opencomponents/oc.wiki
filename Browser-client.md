@@ -66,7 +66,7 @@ Available settings:
 
 ### oc.addStylesToHead (styles)
 
-Append some CSS style inside <head> of the page inside a <style> tag
+Append some CSS style inside the `<head>` of the page inside a `<style>` tag
 
 ### oc.build (options)
 
