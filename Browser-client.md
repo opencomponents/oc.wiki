@@ -3,6 +3,7 @@ Index
 * [How to use client-side functionalities](https://github.com/opentable/oc/wiki/Browser-client#how-to-use-client-side-functionalities)
 * [oc custom settings](https://github.com/opentable/oc/wiki/Browser-client#oc-custom-settings)
 * [API](https://github.com/opentable/oc/wiki/Browser-client#api)
+  * [oc.addStylesToHead](https://github.com/opentable/oc/wiki/Browser-client#addstylestohead-styles)
   * [oc.build](https://github.com/opentable/oc/wiki/Browser-client#ocbuild-options)
   * [oc.events.on](https://github.com/opentable/oc/wiki/Browser-client#oceventsoneventname-callback)
   * [oc.events.fire](https://github.com/opentable/oc/wiki/Browser-client#oceventsfireeventname--data)
@@ -62,6 +63,10 @@ Available settings:
 |`tag`|`string`|The html tag you want to use for your components in the page|`oc-component`|
 
 ## API
+
+### oc.addStylesToHead (styles)
+
+Append some CSS style inside <head> of the page inside a <style> tag
 
 ### oc.build (options)
 
