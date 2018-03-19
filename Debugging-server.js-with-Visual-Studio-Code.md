@@ -37,6 +37,6 @@ In this tutorial, we'll see how.
 
 ![aefaef](images/3.png)
 
-4.  Now setup a stop in a server.js, make a request to your component via browser or curl, and get ready to step into your code:
+5.  Now setup a stop in a server.js, make a request to your component via browser or curl, and get ready to step into your code:
 
     ![4](images/4.png)
