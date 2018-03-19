@@ -1,11 +1,15 @@
 When developing with OpenComponents, it is possible to use Visual Studio Code's debugger to step into code and perform advance debugging within the server.js of your components.
 In this tutorial, we'll see how.
 
-1) Open a folder of components with your editor. In this example, oc is installed as dev dependency and there are  4 OC components:
-<IMAGE>
-2) Click the Debug Button, and setup a new Configuration file for the launch tasks
-<IMAGE>
-3) Setup the config file to locate the oc cli, the compiled server.js locations as shown here:
+1.  Open a folder of components with your editor. In this example, oc is installed as dev dependency and there are 4 OC components:
+
+    ![1](images/1.png)
+
+2.  Click the Debug Button, and setup a new Configuration file for the launch tasks
+
+    ![2](images/2.png)
+
+3.  Setup the config file to locate the oc cli, the compiled server.js locations as shown here:
 
 ```js
 {
@@ -29,6 +33,10 @@ In this tutorial, we'll see how.
 }
 ```
 
-<IMAGE>
-4) Now setup a stop in a server.js, make a request to your component via browser or curl, and get ready to step into your code:
-<IMAGE>
+4.  Now hit the play button to start the OC cli:
+
+![aefaef](images/3.png)
+
+4.  Now setup a stop in a server.js, make a request to your component via browser or curl, and get ready to step into your code:
+
+    ![4](images/4.png)
