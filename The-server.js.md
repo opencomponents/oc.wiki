@@ -7,7 +7,7 @@
 * [Node.js dependencies on the server.js](#nodejs-dependencies-on-the-serverjs)
   * [Local development](#local-development)
   * [Publishing](#publishing)
-* [Debug with Visual Studio Code](Debugging-server.js-with-Visual-Studio-Code.md)
+* [Debug with Visual Studio Code](Debugging-server.js-with-Visual-Studio-Code)
 
 # Add some logic
 
