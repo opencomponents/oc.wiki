@@ -6,6 +6,7 @@ In this tutorial, we'll see how.
 2) Click the Debug Button, and setup a new Configuration file for the launch tasks
 <IMAGE>
 3) Setup the config file to locate the oc cli, the compiled server.js locations as shown here:
+
 ```js
 {
   // Use IntelliSense to learn about possible attributes.
@@ -27,6 +28,7 @@ In this tutorial, we'll see how.
   ]
 }
 ```
+
 <IMAGE>
 4) Now setup a stop in a server.js, make a request to your component via browser or curl, and get ready to step into your code:
 <IMAGE>
