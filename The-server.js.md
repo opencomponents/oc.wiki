@@ -97,6 +97,7 @@ Context aggregates request data, and the registry's context. It consists of the 
       "accept-encoding": "gzip, deflate, sdch",
       "accept-language": "en-US,en;q=0.8",
   },
+  "setEmptyResponse": [Function],
   "setHeader": [Function],
   "staticPath": "http://localhost:3030/hello-world/1.0.0/static/"
 }
