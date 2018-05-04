@@ -44,6 +44,32 @@ $ oc
 ```
 ***
 
+## clean
+Remove the node_modules directory from each component's subfolder
+
+### Usage:
+```sh
+$ oc clean <dirPath> [options]
+```
+
+### Parameters:
+
+|Name|Description|Default|
+|----|-----------|-------|
+|`dirPath`|The name of the directory where the components are stored|
+
+### Options:
+
+|Name|Description|
+|-----|----------|
+|`--yes`|Skip all confirmation prompts|
+
+### Example:
+```sh
+$ oc clean ../all-components --yes
+```
+***
+
 ## dev
 Runs a local oc test registry in order to develop and test components
 
@@ -72,7 +98,7 @@ $ oc dev <dirPath> [port] [baseUrl] [options]
 
 ### Example:
 ```sh
-$ dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
+$ oc dev ../all-components 3001 127.0.0.1:3001 --fallbackRegistryUrl=http://anotherhost:anotherport/
 ```
 ***
 
