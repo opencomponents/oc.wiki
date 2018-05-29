@@ -1,3 +1,15 @@
+## Index
+
+* [What's the difference between rendered and un-rendered components?](https://github.com/opencomponents/oc/wiki/F.A.Q#whats-the-difference-between-rendered-and-un-rendered-components)
+* [What happens when a publish is made?](https://github.com/opencomponents/oc/wiki/F.A.Q#what-happens-when-a-publish-is-made)
+* [How the distribution works?](https://github.com/opencomponents/oc/wiki/F.A.Q#how-the-distribution-works)
+* [Can I link a CDN on top of the S3 bucket?](https://github.com/opencomponents/oc/wiki/F.A.Q#can-i-link-a-cdn-on-top-of-the-s3-bucket)
+* [Can I avoid using S3?](https://github.com/opencomponents/oc/wiki/F.A.Q#can-i-avoid-using-s3)
+* [I already use S3 to save my assets via a consolidated build pipeline. Can I reference this files from my OC components?](https://github.com/opencomponents/oc/wiki/F.A.Q#i-already-use-s3-to-save-my-assets-via-a-consolidated-build-pipeline-can-i-reference-this-files-from-my-oc-components)
+* [I've successfully published a component on the registry, what if I want to remove it?](https://github.com/opencomponents/oc/wiki/F.A.Q#ive-successfully-published-a-component-on-the-registry-what-if-i-want-to-remove-it)
+* [Where can i find the logs for oc registry?](https://github.com/opencomponents/oc/wiki/F.A.Q#where-can-i-find-the-logs-for-oc-registry)
+* [Can I setup a debugger with Visual Studio Code?]()
+
 ### What's the difference between rendered and un-rendered components?
 
 Un-rendered components delegate the rendering to the clients. This is useful for performance and cacheability.
@@ -17,7 +29,7 @@ Yes! Either you use Cloudfront or any other vendor's on top of the S3, you will 
 
 ### Can I avoid using S3?
 
-Yes! There is support For Google Storage, [look at this page](Registry-Using-Google-Storage).. But if you feel like you would get some value on integrating other vendors or investigating other approaches, let us know, we would be happy to discuss that, especially if you would be able to contribute with some Pull Requests. Just open an issue first and join the conversation!
+Yes! There is support for [Google Storage](Registry-Using-Google-Storage), Microsoft Azure and more. For more storage adapters and creating new ones, please join the conversation in this repo: https://github.com/opencomponents/storage-adapters
 
 ### I already use S3 to save my assets via a consolidated build pipeline. Can I reference this files from my OC components?
 
@@ -35,3 +47,6 @@ logs are not automatically saved as text files anywhere as the registry is suppo
 
 For example, at OpenTable we do logging with the ELK stack for business metrics, and Graphite/Graphana for system metrics - so in real time we can profile resources, performance, and behaviour when we have millions of requests/hour(and connect those metrics to monitoring and alerting)
 
+### Can I setup a debugger with Visual Studio Code?
+
+Yes, [look at this page](https://github.com/opencomponents/oc/wiki/Debugging-server.js-with-Visual-Studio-Code).
