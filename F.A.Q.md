@@ -8,7 +8,7 @@
 * [I already use S3 to save my assets via a consolidated build pipeline. Can I reference this files from my OC components?](https://github.com/opencomponents/oc/wiki/F.A.Q#i-already-use-s3-to-save-my-assets-via-a-consolidated-build-pipeline-can-i-reference-this-files-from-my-oc-components)
 * [I've successfully published a component on the registry, what if I want to remove it?](https://github.com/opencomponents/oc/wiki/F.A.Q#ive-successfully-published-a-component-on-the-registry-what-if-i-want-to-remove-it)
 * [Where can i find the logs for oc registry?](https://github.com/opencomponents/oc/wiki/F.A.Q#where-can-i-find-the-logs-for-oc-registry)
-* [Can I setup a debugger with Visual Studio Code?]()
+* [Can I setup a debugger with Visual Studio Code?](https://github.com/opencomponents/oc/wiki/F.A.Q#can-i-setup-a-debugger-with-visual-studio-code)
 
 ### What's the difference between rendered and un-rendered components?
 
