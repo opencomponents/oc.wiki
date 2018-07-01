@@ -148,10 +148,10 @@ $ oc mock plugin hash "always-returned-value"
 ```
 Creates static mock for a "hash" plugin which always returns "always-returned-value" value
 
-To run a dynamic plugin, you can run a plugin locally.  This could be the same one running in your registry to a mock js that behaves differently locally.
+To run a dynamic plugin, you can run a plugin locally.  This could be the same one running in your registry, or a mock js that behaves differently locally.
 
 ```sh
-$ oc mock plugin {targetName} {path to mock js file}
+$ oc mock plugin <targetName> <path to mock .js>
 ```
 ***
 
