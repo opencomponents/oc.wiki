@@ -29,6 +29,7 @@ var configuration = {
       bucket: 'my_bucket',
       path: '//storage.googleapis.com/my_bucket/',
       componentsDir: 'components',
+      maxAge: 3600
     }
   },
   env: { name: 'production' }
