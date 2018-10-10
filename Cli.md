@@ -108,14 +108,14 @@ Creates a new empty component in the current folder
 ### Usage: 
 
 ```sh
-$ oc init <componentName> [templateType]
+$ oc init <componentPath> [templateType]
 ```
 
 ### Parameters:
 
 |Name|Description|Default|
 |----|-----------|-------|
-|`componentName`|The name of the component to create|
+|`componentPath`|The relative path with a name of the component to create|
 |`templateType`|The name of the published template module on npm|oc-template-handlebars|
 
 ### Example:
@@ -123,6 +123,11 @@ $ oc init <componentName> [templateType]
 $ oc init test-component oc-template-jade
 ```
 
+or with using relative path:
+```sh
+$ oc init components/test-component oc-template-jade
+```
+which will create `test-component` in `components` directory.
 ***
 
 ## mock
