@@ -181,6 +181,7 @@ $ oc package <componentPath> [options]
 |Name|Description|Default|
 |----|-----------|-------|
 |`--compress`|Create zipped file|false|
+|`--useComponentDependencies`|Reuse already installed dependencies to save packaging time and network bandwidth|false|
 
 
 ### Example:
