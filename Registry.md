@@ -94,7 +94,7 @@ registry.register({
 |<sub>fallbackRegistryUrl</sub>|string (url)|no|Url to another registry which will be used by current registry when component cannot be found in current registry|
 |<sub>pollingInterval</sub>|number (seconds)|no|When the components' list cache will be refreshed. This is required for distributing the components on each registry instance. Given the polling mechanism is quite efficient, this number should be very low. Suggested is around 5-10 seconds.|
 |<sub>port</sub>|number|no|default `3000`, sets the port where to start the registry|
-|<sub>postRequestPayloadSize</sub>|boolean|no| Sets the limit for the post body size. Example: `50mb`. When unset, there is no limit|
+|<sub>postRequestPayloadSize</sub>|string|no| Sets the limit for the post body size. Example: `50mb`. When unset, the limit is 100KB|
 |<sub>prefix</sub>|string|no|sets the href prefix, for example: `/v2/`|
 |<sub>publishAuth</sub>|object|no|sets the authentication parameters for publishing a component to the registry. When `undefined`, no authorisation is required.
 |<sub>publishAuth.type</sub>|string|no|The authorisation type. Only `basic` is supported at the moment.|
