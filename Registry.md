@@ -61,14 +61,22 @@ Creates an instance of the registry. [Configuration](#registry-configuration) is
 
 Starts the registry.
 
+## registry.off(eventName, callback);
+
+For unsubscribing to an [event](#registry-events).
+
 ## registry.on(eventName, callback);
 
-Regulates [events subscriptions](#registry-events).
+For subscribing to an [event](#registry-events).
 
 ## registry.register(plugin [, callback]);
 
 Register a [plugin](#plugins).
 The plugin parameter has to be a [valid plugin](#plugins).
+
+## registry.reset(eventName, callback);
+
+For unsuscribing to all [events](#registry-events).
 
 ```js
 registry.register({
