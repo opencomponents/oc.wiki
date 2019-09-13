@@ -74,10 +74,6 @@ For subscribing to an [event](#registry-events).
 Register a [plugin](#plugins).
 The plugin parameter has to be a [valid plugin](#plugins).
 
-## registry.reset(eventName, callback);
-
-For unsuscribing to all [events](#registry-events).
-
 ```js
 registry.register({
   name: 'doSomething',
@@ -87,6 +83,10 @@ registry.register({
   }
 });
 ```
+
+## registry.reset(eventName);
+
+For unsuscribing to all [events](#registry-events).
 
 # Registry configuration
 
