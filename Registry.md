@@ -126,7 +126,7 @@ For unsuscribing to all [events](#registry-events).
 |<sub>tempDir</sub>|string|no|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
 |<sub>templates</sub>|array|no|the templates available allowed on the registry. Will extend the default base templates of [require('oc-template-jade'), require('oc-template-handlebars')]  |
 |<sub>verbosity</sub>|number|no|default `0`, sets the `console.log` verbosity during the execution|
-|<sub>keepAliveTimeout</sub>|number (ms)|no|Keep Alive Timeout for HTTP server. Default: 5000|
+|<sub>keepAliveTimeout</sub>|number (milliseconds)|no|Keep Alive Timeout for HTTP server. Default: `5000`|
 
 ## Publish validation example
 ```js
