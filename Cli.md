@@ -231,6 +231,7 @@ $ oc publish <componentPath> [options]
 |----|-----------|-------|
 |`--password`|password used to authenticate when publishing to registry||
 |`--username`|username used to authenticate when publishing to registry||
+|`--skipPackage`|to skip packaging step (useful if you publish at a different stage than packaging)|false|
 
 ### Examples:
 ```sh
