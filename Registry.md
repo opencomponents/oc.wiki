@@ -100,6 +100,7 @@ For unsuscribing to all [events](#registry-events).
 |<sub>env.name</sub>|string|no|sets the environment name|
 |<sub>executionTimeout</sub>|number (seconds)|no|timeout for component's server execution time|
 |<sub>fallbackRegistryUrl</sub>|string (url)|no|Url to another registry which will be used by current registry when component cannot be found in current registry|
+|<sub>keepAliveTimeout</sub>|number (milliseconds)|no|Keep Alive Timeout for HTTP server. Default: `5000`|
 |<sub>pollingInterval</sub>|number (seconds)|no|When the components' list cache will be refreshed. This is required for distributing the components on each registry instance. Given the polling mechanism is quite efficient, this number should be very low. Suggested is around 5-10 seconds.|
 |<sub>port</sub>|number|no|default `3000`, sets the port where to start the registry|
 |<sub>postRequestPayloadSize</sub>|string|no| Sets the limit for the post body size. Example: `50mb`. When unset, the limit is 100KB|
@@ -125,8 +126,8 @@ For unsuscribing to all [events](#registry-events).
 |<sub>s3.timeout</sub>|number (milliseconds)|no|default `10000`, optionally sets the timeout for s3 requests.|
 |<sub>tempDir</sub>|string|no|default `./temp/`, sets the directory where the components' packages are temporarily stored during the publishing phase inside the registry box|
 |<sub>templates</sub>|array|no|the templates available allowed on the registry. Will extend the default base templates of [require('oc-template-jade'), require('oc-template-handlebars')]  |
+|<sub>timeout</sub>|number (milliseconds)|no|Socket timeout for HTTP server. Default: `0`|
 |<sub>verbosity</sub>|number|no|default `0`, sets the `console.log` verbosity during the execution|
-|<sub>keepAliveTimeout</sub>|number (milliseconds)|no|Keep Alive Timeout for HTTP server. Default: `5000`|
 
 ## Publish validation example
 ```js
