@@ -195,7 +195,7 @@ var configuration = {
   env: { name: 'production' }
 };
 
-var registry = new oc.Registry(configuration);
+var registry = oc.Registry(configuration);
 
 registry.start(function(err, app){
   if(err){
