@@ -120,6 +120,7 @@ This is to postback to component's server.js and get just the data back. Callbac
 |---------|----|-----------|
 |`baseUrl`|`string`|The base url of the registry|
 |`name`|`string`|The component's name|
+|`json`|`boolean` (optional)|If requesting the parameter using JSON instead of formdata
 |`parameters`|`array of objects` (optional)|The component's parameters|
 |`version`|`string` (optional)|The component's version|
 
